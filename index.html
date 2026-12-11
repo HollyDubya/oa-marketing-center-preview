@@ -904,19 +904,66 @@ p{margin:0}
 .xconn>div:first-child{border-top:0}
 .xconn b{font-size:14px}
 .xconn span.d{grid-column:1/-1;font-size:13px;color:var(--mut)}
-.xhqbar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:14px}
-.xhqbar label{display:grid;gap:4px;font:700 12.5px/1.2 var(--ui);flex:1 1 150px;min-width:0}
-.xhqbar label.q{flex:3 1 240px}
-.xhqbar input,.xhqbar select{font:inherit;font-weight:400;min-height:44px;padding:8px 11px;border:1.5px solid var(--mut);border-radius:var(--r);background:var(--card);color:var(--ink);width:100%}
-.xhql{display:grid;gap:8px;margin-top:12px;border:0;padding:0;min-width:0}
-.xhql label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:64px;padding:10px 14px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer}
-.xhql label:has(input:checked){border-color:var(--sky);background:var(--navy-soft)}
-.xhql label:has(input:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
-.xhql input{width:22px;height:22px;accent-color:var(--sky)}
-.xhql b{display:block;font-size:14.5px}
-.xhql span span{display:block;font-size:12.5px;color:var(--mut)}
+.xhqhero{position:relative;overflow:hidden;background:var(--navy);color:var(--on-navy);border-radius:var(--r-lg);padding:18px 18px 40px;margin-top:14px;display:grid;gap:10px}
+.xhqhero .wv{position:absolute;left:0;right:0;bottom:0;width:100%;height:26px;fill:var(--sky);pointer-events:none}
+.xhqhero label{font:800 17px/1.2 var(--brand)}
+.xhqhero .qrow{display:flex;gap:8px;flex-wrap:wrap}
+.xhqhero input{flex:1 1 240px;min-width:0;font:inherit;font-size:16px;min-height:48px;padding:8px 14px;border:2px solid var(--card);border-radius:var(--r);background:var(--card);color:var(--ink)}
+.xhqhero .btn{min-height:48px}
+.xhqstat{list-style:none;margin:0;padding:0;display:flex;gap:6px 22px;flex-wrap:wrap;font-size:13px}
+.xhqstat b{font:800 18px/1.1 var(--num);display:block}
+.xhqchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.xhqchips button{display:inline-flex;gap:7px;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--sky);background:var(--card);color:var(--sky);font:700 14px/1 var(--ui);cursor:pointer}
+.xhqchips button svg{width:18px;height:18px;flex:none}
+.xhqchips button i{font-style:normal;font-weight:400}
+.xhqchips button[aria-pressed=true]{background:var(--sky);color:var(--card)}
+.xhqbar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.xhqbar label{display:grid;gap:4px;font:700 12.5px/1.2 var(--ui);flex:1 1 140px;min-width:0}
+.xhqbar select{font:inherit;font-weight:400;min-height:44px;padding:8px 11px;border:1.5px solid var(--mut);border-radius:var(--r);background:var(--card);color:var(--ink);width:100%}
+.xhqbar .xhqview{flex:0 0 auto}
+.xhqbar .xhqview button{min-height:44px}
+.xhqmd{margin-top:12px;display:grid;gap:14px;align-items:start}
+.xhqpane{display:none}
+@container dev (min-width:901px){ .xhqmd{grid-template-columns:minmax(0,1fr) minmax(280px,340px)} .xhqpane{display:block;position:sticky;top:0} }
+.xhql{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;border:0;padding:0;margin:0;min-width:0}
+.xhqc{position:relative;display:grid;gap:7px;align-content:start;padding:0 14px 14px;border:1.5px solid var(--line);border-radius:var(--r-lg);background:var(--card);cursor:pointer;overflow:hidden;box-shadow:var(--sh)}
+.xhqc:hover{border-color:var(--sky)}
+.xhqc:has(input:checked){border-color:var(--sky);box-shadow:0 0 0 2px var(--sky)}
+.xhqc:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.xhqc .top{display:flex;gap:8px;align-items:center;margin:0 -14px;padding:10px 14px;background:var(--navy-soft);color:var(--sky);font:700 12.5px/1 var(--ui);text-transform:uppercase;letter-spacing:.06em}
+.xhqc .top svg{width:22px;height:22px;flex:none}
+.xhqc .top input{width:22px;height:22px;accent-color:var(--sky);margin:0 0 0 auto;flex:none}
+.xhqc b.t{font:800 15.5px/1.25 var(--brand);color:var(--ink)}
+.xhqc .meta{font-size:13px;color:var(--mut)}
+.xhqc .ports{font-size:13px;color:var(--ink)}
+.xhqc .money{display:grid;gap:2px;padding-top:7px;border-top:1px solid var(--line)}
+.xhqc .frm{font:800 20px/1.1 var(--num);color:var(--ink)}
+.xhqc .frm small{font:400 12.5px/1 var(--ui);color:var(--mut)}
+.xhqc .sv{font-size:12.5px;font-weight:700;color:var(--good)}
+.xhqc .foot{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mut)}
+.xhql.aslist{grid-template-columns:minmax(0,1fr);gap:8px}
+.xhql.aslist .xhqc{grid-template-columns:minmax(0,150px) minmax(0,2fr) minmax(0,1.4fr) minmax(0,1fr);gap:4px 14px;align-items:center;padding:0 14px 0 0}
+.xhql.aslist .xhqc .top{margin:0;align-self:stretch;grid-row:1 / span 2}
+.xhql.aslist .xhqc .top input{order:-1;margin:0}
+.xhql.aslist .xhqc b.t{padding-top:10px}
+.xhql.aslist .xhqc .meta{grid-column:2;padding-bottom:10px}
+.xhql.aslist .xhqc .ports{grid-column:3;grid-row:1 / span 2}
+.xhql.aslist .xhqc .money{grid-column:4;grid-row:1 / span 2;border:0;padding:8px 0}
+.xhql.aslist .xhqc .foot{display:none}
+@container dev (max-width:720px){ .xhql.aslist .xhqc{grid-template-columns:minmax(0,1fr);padding:0 14px 12px} .xhql.aslist .xhqc .top{margin:0 -14px;grid-row:auto} .xhql.aslist .xhqc .meta,.xhql.aslist .xhqc .ports,.xhql.aslist .xhqc .money{grid-column:1;grid-row:auto;padding:0} .xhql.aslist .xhqc b.t{padding-top:0} }
+.xhqempty{grid-column:1/-1;margin:0;padding:22px;border:1.5px dashed var(--line);border-radius:var(--r-lg);color:var(--mut);display:grid;gap:10px;justify-items:start}
+.xhqpane .cb{display:grid;gap:12px;font-size:14px}
+.xhqpane h3{margin:0;font:800 16px/1.25 var(--brand)}
+.xhqpane h4{margin:0 0 4px;font:700 12px/1.2 var(--ui);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.xhqpane dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xhqpane dl div{background:var(--page);border-radius:var(--r);padding:8px 10px}
+.xhqpane dt{font-size:12px;color:var(--mut)} .xhqpane dd{margin:0;font:800 15px/1.2 var(--num)}
+.xhqpane ul,.xhqpane ol{margin:0;padding-left:18px;display:grid;gap:3px}
+.xhqpane .acts2{display:flex;gap:8px;flex-wrap:wrap}
 .xhqnext{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--page);padding:12px 0;margin-top:8px;border-top:1px solid var(--line)}
-.xhqnext .btn{margin-left:auto}
+.xhqnext #xHqPv{margin-left:auto}
+@container dev (min-width:901px){ .xhqnext{position:static} }
+@container dev (max-width:720px){ .xhqnext .lg{display:none} .xhqnext #xHqSel{flex:1 1 100%} .xhqnext .btn{flex:1 1 0} .xhqnext #xHqPv{margin-left:0} }
 .xsiteg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:14px}
 .xsiteg a{display:grid;gap:5px;padding:14px;border:1.5px solid var(--line);border-radius:var(--r-lg);background:var(--card);color:var(--ink);text-decoration:none;min-height:96px;align-content:start}
 .xsiteg a:hover{border-color:var(--sky)}
@@ -1980,16 +2027,31 @@ th,td{position:relative}
   <section class="view" id="vHq" hidden>
     <div class="head"><div><h1>HQ Groups</h1>
       <p class="sub">Every group sailing OA holds. Search it, pick one, and press Next: the trip goes to the Marketing Center and its page is built on your site.</p></div></div>
+    <div class="xhqhero">
+      <svg class="wv" aria-hidden="true" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 22 Q50 4 100 22 T200 22 T300 22 T400 22 T500 22 T600 22 V40 H0Z"/></svg>
+      <label for="xHqQ">Find a group sailing</label>
+      <div class="qrow"><input type="search" id="xHqQ" placeholder="Try a ship, a port or a region" autocomplete="off">
+        <button type="button" class="btn" id="xHqClr">Clear filters</button></div>
+      <ul class="xhqstat" id="xHqStat"></ul>
+    </div>
     <p class="inherit"><span class="k">sample</span>The live list is meant to search 6,000+ cruises. This prototype holds 13 of them.</p>
+    <div class="xhqchips" id="xHqChips" role="group" aria-label="Region"></div>
     <div class="xhqbar">
-      <label class="q">Search<input type="search" id="xHqQ" placeholder="Ship, place or port" autocomplete="off"></label>
-      <label>Region<select id="xHqR"><option value="">All regions</option></select></label>
+      <label data-min="novice">Ship<select id="xHqS"><option value="">Any ship</option></select></label>
+      <label data-min="novice">Leaves<select id="xHqY"><option value="">Any time</option></select></label>
+      <label data-min="novice">Length<select id="xHqLen"><option value="">Any length</option><option value="s">Up to 7 nights</option><option value="m">8 to 12 nights</option><option value="l">13 nights or more</option></select></label>
       <label>Page<select id="xHqP"><option value="">Any</option><option value="no">Needs a page</option><option value="yes">Has a page</option></select></label>
+      <label>Sort by<select id="xHqSort"><option value="dep">Leaves soonest</option><option value="frm">Lowest fare</option><option value="save">Biggest saving</option><option value="beds">Most berths held</option></select></label>
+      <div class="xpvbar xhqview" role="group" aria-label="Layout"><button type="button" data-xhqv="cards" aria-pressed="true">Cards</button><button type="button" data-xhqv="list" aria-pressed="false">List</button></div>
     </div>
     <p id="xHqN" role="status" style="font-size:13px;color:var(--mut);margin:10px 0 0"></p>
-    <fieldset class="xhql" id="xHqL"><legend class="xsr">Pick a sailing</legend></fieldset>
+    <div class="xhqmd">
+      <fieldset class="xhql" id="xHqL"><legend class="xsr">Pick a sailing</legend></fieldset>
+      <aside class="card xhqpane" id="xHqPane" aria-label="The sailing you picked"></aside>
+    </div>
     <div class="xhqnext"><span id="xHqSel" style="font-size:13.5px"></span>
-      <button type="button" class="btn pri" data-xflow="hqnext" id="xHqNext">Next: take it to the Marketing Center</button></div>
+      <button type="button" class="btn" id="xHqPv">Preview<span class="lg"> its page</span></button>
+      <button type="button" class="btn pri" data-xflow="hqnext" id="xHqNext">Next<span class="lg">: take it to the Marketing Center</span></button></div>
   </section>
 
   <section class="view" id="vSite" hidden>
@@ -5080,7 +5142,7 @@ var XNAME={home:'Dashboard',lib:'My trips',hub:'Trip hub',setup:'Set up site',pb
   tpl:'Travefy templates',styles:'Looks & layouts',connect:'Forms & connections',board:'Co-sell board',
   group:'Groups you host',mine:'Groups you joined',advisors:'Find advisors',ada:'Accessibility',map:'How it all fits',tripmap:'Trip map',changes:'Library changes',phone:'On phones',leads:'Enquiries',camp:'Campaigns',kw:'Keyword research',auto:'Automations',lists:'Recipient lists',stats:'Analytics',hq:'HQ Groups',site:'MySite'};
 var XVMIN={kw:1,changes:1,tripmap:1,home:0,lib:0,hub:0,setup:0,pb:0,tb:0,map:0,tpl:1,styles:1,connect:1,mine:1,ada:1,board:2,group:2,advisors:2};
-var X={level:'advanced',contrast:'',density:'',keys:true,pb:'canvas',pbTouched:false,phone:false};
+var X={level:'power',contrast:'',density:'',keys:true,pb:'canvas',pbTouched:false,phone:false};
 VIEWS.home='vHome'; VIEWS.tripmap='vTripmap'; VIEWS.changes='vChanges'; VIEWS.phone='vPhone'; VIEWS.leads='vLeads'; VIEWS.camp='vCamp'; VIEWS.kw='vKw'; VIEWS.auto='vAuto'; VIEWS.lists='vLists'; VIEWS.stats='vStats'; VIEWS.hq='vHq'; VIEWS.site='vSite';
 function xGet(k){try{return localStorage.getItem('ote.'+k);}catch(e){return null;}}
 function xSet(k,v){try{localStorage.setItem('ote.'+k,v);}catch(e){}}
@@ -5500,21 +5562,65 @@ document.addEventListener('click',function(e){
 });
 
 /* ── HQ Groups: search, pick, Next ── */
+var XHQ={reg:'',view:'cards'};
+var XHQICO={Europe:'<path d="M4 20h16M6 20V10m4 10V10m4 10V10m4 10V10M3 10l9-6 9 6z"/>',Alaska:'<path d="M2 20l6-11 4 6 3-4 7 9zM8 9l1.5 3"/>',Asia:'<path d="M3 7h18M5 7c2 1 12 1 14 0M7 7v13m10-13v13M5 12h14"/>','South America':'<circle cx="17" cy="7" r="3"/><path d="M2 20l7-9 4 5 3-3 6 7z"/>'};
+function xHqIco(r){ return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(XHQICO[r]||'<path d="M12 3v14m-5-9h10M5 14c0 4 3 6 7 6s7-2 7-6"/>')+'</svg>'; }
+function xHqList(){
+  var q=$('#xHqQ').value.trim().toLowerCase(), pg=$('#xHqP').value, sh=$('#xHqS').value, yr=$('#xHqY').value, ln=$('#xHqLen').value, so=$('#xHqSort').value;
+  var l=hq().filter(function(t){ if(XHQ.reg&&t.reg!==XHQ.reg) return false; if(sh&&t.ship!==sh) return false; if(yr&&t.dep.slice(0,4)!==yr) return false;
+    if(ln==='s'&&t.n>7) return false; if(ln==='m'&&(t.n<8||t.n>12)) return false; if(ln==='l'&&t.n<13) return false;
+    if(pg==='yes'&&t.pg!=='yes') return false; if(pg==='no'&&t.pg==='yes') return false;
+    return !q||(t.short+' '+t.ship+' '+t.reg+' '+t.ports.join(' ')+' '+t.vn).toLowerCase().indexOf(q)>-1; });
+  l.sort(function(a,b){ return so==='frm'?a.frm-b.frm:so==='save'?b.save-a.save:so==='beds'?b.beds-a.beds:(a.dep<b.dep?-1:a.dep>b.dep?1:0); });
+  return l;
+}
 function xHqPaint(){
-  var R=$('#xHqR'); if(R.options.length<2){ var seen={}; hq().forEach(function(t){ if(!seen[t.reg]){ seen[t.reg]=1; R.insertAdjacentHTML('beforeend','<option>'+esc(t.reg)+'</option>'); } }); }
-  var q=$('#xHqQ').value.trim().toLowerCase(), rg=R.value, pg=$('#xHqP').value, cur=(document.querySelector('input[name=xhq]:checked')||{}).value;
-  var list=hq().filter(function(t){ if(rg&&t.reg!==rg) return false; if(pg==='yes'&&t.pg!=='yes') return false; if(pg==='no'&&t.pg==='yes') return false;
-    return !q||(t.short+' '+t.ship+' '+t.reg+' '+t.ports.join(' ')).toLowerCase().indexOf(q)>-1; });
-  $('#xHqN').textContent=list.length+(list.length===1?' sailing':' sailings')+' shown';
-  $('#xHqL').innerHTML='<legend class="xsr">Pick a sailing</legend>'+(list.length?list.map(function(t){
-    return '<label><input type="radio" name="xhq" value="'+t.id+'"'+(t.id===cur?' checked':'')+'><span><b>'+esc(t.short)+'</b><span>'+esc(t.ship)+' · '+dshort(t.dep)+' · '+t.n+' nights · '+t.beds+' berths held · from '+usd0(t.frm)+'</span></span>'+
-      '<span class="xtagm '+(t.pg==='yes'?'has':'add')+'">'+(t.pg==='yes'?'Has a page':'Needs a page')+'</span></label>'; }).join(''):'<p style="margin:0;color:var(--mut)">Nothing matches. Try a ship or a port.</p>');
+  var all=hq(), S=$('#xHqS'), Y=$('#xHqY');
+  if(S.options.length<2){ var ss={},yy={}; all.forEach(function(t){ ss[t.ship]=1; yy[t.dep.slice(0,4)]=1; });
+    Object.keys(ss).sort().forEach(function(k){ S.insertAdjacentHTML('beforeend','<option>'+esc(k)+'</option>'); });
+    Object.keys(yy).sort().forEach(function(k){ Y.insertAdjacentHTML('beforeend','<option value="'+k+'">In '+k+'</option>'); }); }
+  var rc={}; all.forEach(function(t){ rc[t.reg]=(rc[t.reg]||0)+1; });
+  $('#xHqChips').innerHTML='<button type="button" data-xhqr="" aria-pressed="'+(!XHQ.reg)+'">All regions <i>'+all.length+'</i></button>'+Object.keys(rc).sort().map(function(r){
+    return '<button type="button" data-xhqr="'+esc(r)+'" aria-pressed="'+(XHQ.reg===r)+'">'+xHqIco(r)+esc(r)+' <i>'+rc[r]+'</i></button>'; }).join('');
+  var cur=(document.querySelector('input[name=xhq]:checked')||{}).value, list=xHqList();
+  var beds=0,save=0; list.forEach(function(t){ beds+=t.beds; save+=t.save; });
+  $('#xHqStat').innerHTML='<li><b>'+list.length+'</b>'+(list.length===1?'sailing':'sailings')+' shown</li><li><b>'+beds+'</b>berths held</li><li><b>'+usd0(save)+'</b>saved for travellers</li><li><b>'+list.filter(function(t){return t.pg!=='yes';}).length+'</b>still need a page</li>';
+  $('#xHqN').textContent=list.length+' of '+all.length+(all.length===1?' sailing':' sailings')+' shown';
+  var L=$('#xHqL'); L.classList.toggle('aslist',XHQ.view==='list');
+  [].forEach.call(document.querySelectorAll('[data-xhqv]'),function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-xhqv')===XHQ.view)); });
+  L.innerHTML='<legend class="xsr">Pick a sailing</legend>'+(list.length?list.map(function(t){
+    var more=t.nports-t.ports.length;
+    return '<label class="xhqc"><span class="top">'+xHqIco(t.reg)+'<span>'+esc(t.reg)+'</span><input type="radio" name="xhq" value="'+t.id+'"'+(t.id===cur?' checked':'')+'></span>'+
+      '<b class="t">'+esc(t.short)+'</b>'+
+      '<span class="meta">'+esc(t.ship)+' · '+dshort(t.dep)+' · '+t.n+' nights</span>'+
+      '<span class="ports">'+t.ports.map(esc).join(' · ')+(more>0?' · +'+more+' more':'')+'</span>'+
+      '<span class="money"><span class="frm"><small>from</small> '+usd0(t.frm)+'</span><span class="sv">'+t.pct+'% under the public rate</span></span>'+
+      '<span class="foot"><span>'+t.beds+' berths held</span><span>Voyage '+esc(t.vn)+'</span><span class="xtagm '+(t.pg==='yes'?'has':'add')+'">'+(t.pg==='yes'?'Has a page':'Needs a page')+'</span></span></label>'; }).join('')
+    :'<p class="xhqempty">Nothing matches those filters. Try a ship or a port, or start again.<button type="button" class="btn" data-xhqclr>Clear filters</button></p>');
   xHqSel();
 }
 function xHqSel(){ var r=document.querySelector('input[name=xhq]:checked'), t=r&&TRIPS.filter(function(x){return x.id===r.value;})[0];
-  $('#xHqSel').innerHTML=t?'Picked: <b>'+esc(t.short)+'</b>':'Nothing picked yet'; }
+  $('#xHqSel').innerHTML=t?'Picked: <b>'+esc(t.short)+'</b>':'Nothing picked yet';
+  var pv=$('#xHqPv'); if(t){ pv.removeAttribute('aria-disabled'); } else { pv.setAttribute('aria-disabled','true'); }
+  var P=$('#xHqPane'); if(!P) return;
+  if(!t){ P.innerHTML='<div class="cb"><h3>Pick a sailing</h3><p style="margin:0;color:var(--mut)">Choose any card and its details show here: where it goes, what is held, and what happens when you press Next.</p></div>'; return; }
+  var tiers=Object.keys(t.tiers||{}), more=t.nports-t.ports.length;
+  P.innerHTML='<div class="cb"><h3>'+esc(t.short)+'</h3>'+
+    '<dl><div><dt>Leaves</dt><dd>'+dshort(t.dep)+'</dd></div><div><dt>Length</dt><dd>'+t.n+' nights</dd></div><div><dt>Ship</dt><dd>'+esc(t.ship)+'</dd></div><div><dt>Voyage</dt><dd>'+esc(t.vn)+'</dd></div>'+
+    '<div><dt>From</dt><dd>'+usd0(t.frm)+'</dd></div><div><dt>Berths held</dt><dd>'+t.beds+'</dd></div><div><dt>Held value</dt><dd>'+usd0(t.hold)+'</dd></div><div><dt>Saved for travellers</dt><dd>'+usd0(t.save)+'</dd></div></dl>'+
+    '<div><h4>Where it goes</h4><ul>'+t.ports.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+(more>0?'<li>+'+more+' more stops</li>':'')+'</ul></div>'+
+    (tiers.length?'<div><h4>Suites held</h4><span>'+tiers.map(function(n){return esc(n)+' ('+t.tiers[n]+')';}).join(' · ')+'</span></div>':'')+
+    '<div><h4>What Next does</h4><ol><li>Sends this sailing to the Marketing Center.</li><li>'+(t.pg==='yes'?'Opens the page it already has.':'Starts its trip page on your site.')+'</li><li>Lets you add your own words before anything is published.</li></ol></div>'+
+    '<div class="acts2"><button type="button" class="btn" data-xpgv="'+t.id+':pc">Preview its page</button><button type="button" class="btn pri" data-xflow="hqnext">Next</button></div></div>';
+}
+function xHqClear(){ XHQ.reg=''; ['xHqQ','xHqP','xHqS','xHqY','xHqLen'].forEach(function(i){ $('#'+i).value=''; }); $('#xHqSort').value='dep'; xHqPaint(); xSay('Filters cleared.'); }
 document.addEventListener('input',function(e){ if(e.target.id==='xHqQ') xHqPaint(); });
-document.addEventListener('change',function(e){ if(e.target.id==='xHqR'||e.target.id==='xHqP') xHqPaint(); if(e.target.name==='xhq') xHqSel(); });
+document.addEventListener('change',function(e){ if(/^xHq(P|S|Y|Len|Sort)$/.test(e.target.id)) xHqPaint(); if(e.target.name==='xhq') xHqSel(); });
+document.addEventListener('click',function(e){ var c=e.target.closest&&e.target.closest('[data-xhqr],[data-xhqv],[data-xhqclr],#xHqClr,#xHqPv'); if(!c) return;
+  if(c.hasAttribute('data-xhqr')){ XHQ.reg=c.getAttribute('data-xhqr'); xHqPaint(); var nb=document.querySelector('[data-xhqr="'+XHQ.reg+'"]'); if(nb) nb.focus(); }
+  else if(c.hasAttribute('data-xhqv')){ XHQ.view=c.getAttribute('data-xhqv'); xHqPaint(); var vb=document.querySelector('[data-xhqv="'+XHQ.view+'"]'); if(vb) vb.focus(); }
+  else if(c.id==='xHqPv'){ var r=document.querySelector('input[name=xhq]:checked'); if(!r){ xToast('Pick a sailing first.'); return; } xPagePreview(r.value,xPhone()?'ph':'pc'); }
+  else { xHqClear(); $('#xHqQ').focus(); } });
 
 /* ── MySite home ── */
 function xSitePaint(){
