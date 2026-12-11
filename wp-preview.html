@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing Center in WordPress (plugin output)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>:root{color-scheme:light}body{margin:0;background:#f1f6fb}[hidden]{display:none!important}.screen-reader-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* OA Marketing Center screen. Dashboard only: nothing here loads on the public site. */
+
+.oamc{--navy:#24324a;--sky:#2f5f9e;--soft:#e8eef7;--line:#d0d9e6;--ink:#1f2a3e;--mut:#4a5569;--ok:#1b6e45;--oksoft:#e3f2ea;--page:#f1f6fb;
+  background:var(--page);color:var(--ink);font:16px/1.45 "Source Sans 3",-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:grid;grid-template-rows:auto auto 1fr}
+.oamc *{box-sizing:border-box}
+.oamc h1{font:800 24px/1.2 Montserrat,"Segoe UI",sans-serif;margin:0 0 4px;padding:0;color:var(--ink)}
+.oamc h2{font:800 17px/1.25 Montserrat,"Segoe UI",sans-serif;margin:0;color:var(--ink)}
+.oamc p{margin:0;font-size:15px}
+.oamc-sub{color:var(--mut);max-width:62ch}
+.oamc-i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.oamc-top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 20px}
+.oamc-top b{display:block;font:700 15px/1.2 Montserrat,"Segoe UI",sans-serif}
+.oamc-top span{font-size:13px;color:#d5deec}
+.oamc-mark{width:32px;height:32px;border-radius:8px;background:#fff;color:var(--navy)!important;display:grid;place-items:center;font:800 13px/1 Montserrat,sans-serif!important}
+.oamc-tabs{display:flex;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:6px 16px 0;position:sticky;top:0;z-index:5;overflow-x:auto}
+.oamc-tabs a{display:flex;align-items:center;gap:8px;padding:10px 14px 11px;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;white-space:nowrap;position:relative}
+.oamc-tabs a:hover{background:var(--soft);color:var(--ink)}
+.oamc-tabs a[aria-current=page]{color:var(--ink);font-weight:800;border-bottom-color:var(--sky)}
+.oamc-tabs em{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--sky);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.oamc a:focus-visible,.oamc button:focus-visible,.oamc input:focus-visible,.oamc textarea:focus-visible,.oamc-pane:focus-visible{outline:3px solid var(--sky);outline-offset:2px;box-shadow:none}
+.oamc-main{padding:22px 20px 40px;display:grid;gap:16px;align-content:start;max-width:1180px;width:100%}
+.oamc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.oamc-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start;color:var(--ink);text-decoration:none;min-width:0}
+.oamc-card>span{color:var(--mut);font-size:14px}
+.oamc-go{border-width:1.5px}
+.oamc-go:hover{border-color:var(--sky)}
+.oamc-go b{color:var(--sky);text-decoration:underline;text-underline-offset:2px}
+.oamc-big{font:800 30px/1 Montserrat,sans-serif}
+.oamc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--sky);background:#fff;color:var(--sky);
+  font:700 14px/1 "Source Sans 3","Segoe UI",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 1px 0 rgba(36,50,74,.1),0 2px 6px rgba(36,50,74,.1)}
+.oamc-btn:hover{background:var(--soft);color:var(--sky)}
+.oamc-btn.oamc-pri{background:var(--sky);color:#fff}
+.oamc-btn.oamc-pri:hover{background:#24508a;color:#fff}
+.oamc-pill{justify-self:start;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.oamc-pill.is-ok{background:var(--oksoft);color:var(--ok)}
+.oamc-pill.is-new{background:var(--sky);color:#fff}
+.oamc-pill.is-wait{background:#fdece4;color:#8a300b}
+.oamc-meta{font-size:13px;color:var(--mut)}
+.oamc-rows,.oamc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.oamc-rows li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0}
+.oamc-rows li>div:first-child{flex:1 1 240px;min-width:0;display:grid;gap:4px}
+.oamc-acts{display:flex;gap:8px;flex-wrap:wrap}
+.oamc-md{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:14px;align-items:start}
+.oamc-list{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 14px;gap:0}
+.oamc-list li{margin:0;border-top:1px solid var(--line)}
+.oamc-list li:first-child{border-top:0}
+.oamc-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;width:100%;text-align:left;background:none;border:0;padding:12px 6px;min-height:60px;cursor:pointer;color:inherit;font:inherit}
+.oamc-list button[aria-current=true]{background:var(--soft);box-shadow:inset 4px 0 0 var(--sky)}
+.oamc-list .oamc-meta{grid-column:1/-1}
+.oamc-pane{position:sticky;top:60px;gap:12px}
+.oamc-quote{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:12px}
+.oamc-kv{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px}
+.oamc-kv span{flex:1;min-width:0;overflow-wrap:anywhere;user-select:all}
+.oamc-close{display:none}
+.oamc-share{display:grid;gap:16px;max-width:640px}
+.oamc-share fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.oamc-share legend{font:800 16px/1.2 Montserrat,sans-serif;padding:0;margin-bottom:8px}
+.oamc-pick{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.oamc-pick:has(input:checked){border-color:var(--sky);background:var(--soft)}
+.oamc-pick input{width:24px;height:24px;margin:0;flex:none}
+.oamc-pick small{display:block;color:var(--mut);font-size:13px}
+.oamc textarea{width:100%;min-height:110px;padding:10px 12px;border:1.5px solid var(--mut);border-radius:10px;font:inherit;margin-top:6px}
+.oamc-note{background:var(--soft);border-left:4px solid var(--sky);border-radius:8px;padding:10px 12px;margin-top:8px!important}
+.oamc-err{color:#8a300b;font-weight:700}
+.oamc-out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;margin-top:10px;max-width:640px}
+.oamc-out code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap;background:var(--page);padding:10px;border-radius:8px;user-select:all}
+.oamc-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.oamc-bar i{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--sky)}
+
+/* Phones: its own layout, not a squeezed desktop. Tabs move to the bottom, enquiries open as a sheet. */
+@media (max-width:782px){
+  
+  .oamc{min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .oamc-main{padding:16px 14px 24px}
+  .oamc-tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9990;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);border-bottom:0;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;overflow:visible}
+  .oamc-tabs a{flex-direction:column;gap:2px;min-height:56px;justify-content:center;padding:4px 2px;font-size:12.5px;border-bottom:0;border-radius:10px}
+  .oamc-tabs a[aria-current=page]{background:var(--soft)}
+  .oamc-tabs a[href*="tab=phones"],.oamc-tabs a[href*="tab=analytics"]{display:none}
+  .oamc-tabs em{position:absolute;top:4px;left:calc(50% + 6px)}
+  .oamc-btn{min-height:48px}
+  .oamc-rows .oamc-acts{width:100%}
+  .oamc-rows .oamc-acts .oamc-btn{flex:1 1 0;padding:0 8px}
+  .oamc-md{grid-template-columns:minmax(0,1fr)}
+  .oamc-panes .oamc-pane{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9995;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;
+    box-shadow:0 -12px 40px rgba(10,22,28,.35);padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .oamc-md:not(.is-open) .oamc-panes .oamc-pane{display:none}
+  .oamc-close{display:inline-flex}
+  .oamc-list button[aria-current=true]{background:none;box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){.oamc *{transition:none!important;animation:none!important}}
+</style></head><body>
+<div data-prev="home">	<div class="oamc" data-tab="home">
+		<header class="oamc-top">
+			<span class="oamc-mark" aria-hidden="true">OA</span>
+			<div><b>Marketing Center</b><span>Didja Go Yet Travel</span></div>
+		</header>
+
+		<nav class="oamc-tabs" aria-label="Marketing Center sections">
+							<a href="#page=oa-marketing-center&amp;tab=home" aria-current="page">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Home</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=trips">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17l2-6h14l2 6zM8 11V6h8v5M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></svg><span>Trips</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=share">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=enquiries">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4zM4 13h5l1 2h4l1-2h5"/></svg><span>Enquiries</span>
+											<em aria-label="2 waiting">2</em>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=phones">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg><span>On phones</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=analytics">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><span>Analytics</span>
+									</a>
+					</nav>
+
+		<main class="oamc-main">
+					<h1>Good to see you</h1>
+			<p class="oamc-sub">Most travellers find you on a phone. This is the short list that matters there.</p>
+			<div class="oamc-grid">
+				<a class="oamc-card oamc-go" href="#page=oa-marketing-center&amp;tab=enquiries"><b>2 enquiries waiting</b><span>Answer these first</span></a>
+				<a class="oamc-card oamc-go" href="#page=oa-marketing-center&amp;tab=trips"><b>3 trip pages</b><span>View, edit or share one</span></a>
+				<a class="oamc-card oamc-go" href="#"><b>Find a group in HQ Groups</b><span>Pick a sailing and build its page</span></a>
+				<a class="oamc-card oamc-go" href="#page=oa-marketing-center&amp;tab=phones"><b>On phones</b><span>The bottom bar and the short form</span></a>
+				<a class="oamc-card oamc-go" href="#page=oa-marketing-center&amp;tab=analytics"><b>Analytics</b><span>Where enquiries came from</span></a>
+			</div>
+			<p><a class="oamc-btn oamc-pri" href="#page=oa-marketing-center&amp;tab=share">Share a trip</a></p>
+
+				</main>
+	</div>
+	</div><div data-prev="trips" hidden>	<div class="oamc" data-tab="trips">
+		<header class="oamc-top">
+			<span class="oamc-mark" aria-hidden="true">OA</span>
+			<div><b>Marketing Center</b><span>Didja Go Yet Travel</span></div>
+		</header>
+
+		<nav class="oamc-tabs" aria-label="Marketing Center sections">
+							<a href="#page=oa-marketing-center&amp;tab=home">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Home</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=trips" aria-current="page">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17l2-6h14l2 6zM8 11V6h8v5M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></svg><span>Trips</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=share">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=enquiries">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4zM4 13h5l1 2h4l1-2h5"/></svg><span>Enquiries</span>
+											<em aria-label="2 waiting">2</em>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=phones">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg><span>On phones</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=analytics">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><span>Analytics</span>
+									</a>
+					</nav>
+
+		<main class="oamc-main">
+					<h1>Trips</h1>
+			<p class="oamc-sub">Each trip has one page on your site.</p>
+						<ul class="oamc-rows">
+									<li>
+						<div><b>Norway&#039;s North Cape in Summer Solstice</b>
+							<span class="oamc-pill is-ok">Live</span>
+							<span class="oamc-meta">Changed 8 Dec 2026</span></div>
+						<div class="oamc-acts">
+							<a class="oamc-btn" href="#">Preview</a>
+							<a class="oamc-btn" href="#">Edit page</a>
+							<a class="oamc-btn oamc-pri" href="#page=oa-marketing-center&amp;tab=share&amp;trip=11">Share</a>
+						</div>
+					</li>
+									<li>
+						<div><b>Alaska Glaciers &amp; Canadian Inside Passage</b>
+							<span class="oamc-pill is-ok">Live</span>
+							<span class="oamc-meta">Changed 6 Dec 2026</span></div>
+						<div class="oamc-acts">
+							<a class="oamc-btn" href="#">Preview</a>
+							<a class="oamc-btn" href="#">Edit page</a>
+							<a class="oamc-btn oamc-pri" href="#page=oa-marketing-center&amp;tab=share&amp;trip=12">Share</a>
+						</div>
+					</li>
+									<li>
+						<div><b>Croatia, Malta &amp; Italy</b>
+							<span class="oamc-pill is-wait">Draft</span>
+							<span class="oamc-meta">Changed 10 Dec 2026</span></div>
+						<div class="oamc-acts">
+							<a class="oamc-btn" href="#">Preview</a>
+							<a class="oamc-btn" href="#">Edit page</a>
+							<a class="oamc-btn oamc-pri" href="#page=oa-marketing-center&amp;tab=share&amp;trip=13">Share</a>
+						</div>
+					</li>
+							</ul>
+
+				</main>
+	</div>
+	</div><div data-prev="share" hidden>	<div class="oamc" data-tab="share">
+		<header class="oamc-top">
+			<span class="oamc-mark" aria-hidden="true">OA</span>
+			<div><b>Marketing Center</b><span>Didja Go Yet Travel</span></div>
+		</header>
+
+		<nav class="oamc-tabs" aria-label="Marketing Center sections">
+							<a href="#page=oa-marketing-center&amp;tab=home">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Home</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=trips">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17l2-6h14l2 6zM8 11V6h8v5M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></svg><span>Trips</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=share" aria-current="page">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=enquiries">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4zM4 13h5l1 2h4l1-2h5"/></svg><span>Enquiries</span>
+											<em aria-label="2 waiting">2</em>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=phones">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg><span>On phones</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=analytics">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><span>Analytics</span>
+									</a>
+					</nav>
+
+		<main class="oamc-main">
+					<h1>Share a trip</h1>
+						<form class="oamc-share" id="oamc-share" novalidate>
+				<fieldset><legend>1. Which trip?</legend>
+											<label class="oamc-pick"><input type="radio" name="trip" value="https://didjagoyettravel.com/mbg/norway-north-cape/" checked>
+							<span><b>Norway&#039;s North Cape in Summer Solstice</b></span></label>
+											<label class="oamc-pick"><input type="radio" name="trip" value="https://didjagoyettravel.com/mbg/alaska-glaciers/" >
+							<span><b>Alaska Glaciers &amp; Canadian Inside Passage</b></span></label>
+											<label class="oamc-pick"><input type="radio" name="trip" value="https://didjagoyettravel.com/?p=13" >
+							<span><b>Croatia, Malta &amp; Italy</b></span></label>
+									</fieldset>
+				<fieldset><legend>2. Where will you post it?</legend>
+					<label class="oamc-pick"><input type="checkbox" name="ch" value="facebook" checked><span><b>Facebook</b><small>Where most phone visitors come from</small></span></label>
+					<label class="oamc-pick"><input type="checkbox" name="ch" value="instagram"><span><b>Instagram</b><small>Put the link in your bio or a story</small></span></label>
+					<label class="oamc-pick"><input type="checkbox" name="ch" value="text"><span><b>Text message</b></span></label>
+					<label class="oamc-pick"><input type="checkbox" name="ch" value="email"><span><b>Email</b></span></label>
+				</fieldset>
+				<div><label for="oamc-words"><b>3. Say it in your own words</b></label>
+					<textarea id="oamc-words" rows="4" aria-describedby="oamc-hint" placeholder="Why would you take this trip? Two or three sentences is plenty."></textarea>
+					<p class="oamc-note" id="oamc-hint">Write this yourself. Search engines rank copy-and-paste AI text lower, and friends scroll past it.</p></div>
+				<p class="oamc-err" role="alert" hidden></p>
+				<button type="submit" class="oamc-btn oamc-pri">Get my links</button>
+			</form>
+			<div id="oamc-share-out" aria-live="polite"></div>
+			
+				</main>
+	</div>
+	</div><div data-prev="enquiries" hidden>	<div class="oamc" data-tab="enquiries">
+		<header class="oamc-top">
+			<span class="oamc-mark" aria-hidden="true">OA</span>
+			<div><b>Marketing Center</b><span>Didja Go Yet Travel</span></div>
+		</header>
+
+		<nav class="oamc-tabs" aria-label="Marketing Center sections">
+							<a href="#page=oa-marketing-center&amp;tab=home">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Home</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=trips">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17l2-6h14l2 6zM8 11V6h8v5M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></svg><span>Trips</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=share">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=enquiries" aria-current="page">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4zM4 13h5l1 2h4l1-2h5"/></svg><span>Enquiries</span>
+											<em aria-label="2 waiting">2</em>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=phones">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg><span>On phones</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=analytics">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><span>Analytics</span>
+									</a>
+					</nav>
+
+		<main class="oamc-main">
+					<h1>Enquiries</h1>
+			<p class="oamc-sub">Everything sent from the short enquiry form lands here, newest first.</p>
+						<div class="oamc-md">
+				<ul class="oamc-list" aria-label="Enquiries">
+											<li><button type="button" data-oamc-open="oamc-e1" aria-current="true">
+							<b>Priya N.</b>
+							<span class="oamc-pill is-new" data-oamc-pill="1">Waiting</span>
+							<span class="oamc-meta">Norway&#039;s North Cape in Summer Solstice · 10 Dec, 9:14 am</span></button></li>
+											<li><button type="button" data-oamc-open="oamc-e2">
+							<b>The Hartwell family</b>
+							<span class="oamc-pill is-new" data-oamc-pill="2">Waiting</span>
+							<span class="oamc-meta">Alaska Glaciers &amp; Canadian Inside Passage · 9 Dec, 4:40 pm</span></button></li>
+											<li><button type="button" data-oamc-open="oamc-e3">
+							<b>Marcus T.</b>
+							<span class="oamc-pill is-ok" data-oamc-pill="3">Replied</span>
+							<span class="oamc-meta">Norway&#039;s North Cape in Summer Solstice · 7 Dec, 11:02 am</span></button></li>
+									</ul>
+				<div class="oamc-panes">
+											<section class="oamc-card oamc-pane" id="oamc-e1" aria-labelledby="oamc-e1-h" tabindex="-1">
+							<h2 id="oamc-e1-h">Priya N.</h2>
+							<p class="oamc-meta">10 Dec, 9:14 am · came from facebook · on a phone</p>
+							<p>About <b>Norway&#039;s North Cape in Summer Solstice</b></p>							<p class="oamc-quote">Is the Veranda rate still held for July? There would be two of us.</p>
+							<p class="oamc-kv"><span>(828) 555-0142</span>
+								<button type="button" class="oamc-btn" data-oamc-copy="(828) 555-0142">Copy</button></p>
+							<p class="oamc-acts">
+								<button type="button" class="oamc-btn oamc-pri" data-oamc-replied="1" aria-pressed="false">Mark as replied</button>
+								<button type="button" class="oamc-btn oamc-close" data-oamc-close>Back to the list</button>
+							</p>
+						</section>
+											<section class="oamc-card oamc-pane" id="oamc-e2" hidden aria-labelledby="oamc-e2-h" tabindex="-1">
+							<h2 id="oamc-e2-h">The Hartwell family</h2>
+							<p class="oamc-meta">9 Dec, 4:40 pm · came from google · on a computer</p>
+							<p>About <b>Alaska Glaciers &amp; Canadian Inside Passage</b></p>							<p class="oamc-quote">Five of us, three generations. Can we get cabins next to each other?</p>
+							<p class="oamc-kv"><span>hartwells@example.com</span>
+								<button type="button" class="oamc-btn" data-oamc-copy="hartwells@example.com">Copy</button></p>
+							<p class="oamc-acts">
+								<button type="button" class="oamc-btn oamc-pri" data-oamc-replied="2" aria-pressed="false">Mark as replied</button>
+								<button type="button" class="oamc-btn oamc-close" data-oamc-close>Back to the list</button>
+							</p>
+						</section>
+											<section class="oamc-card oamc-pane" id="oamc-e3" hidden aria-labelledby="oamc-e3-h" tabindex="-1">
+							<h2 id="oamc-e3-h">Marcus T.</h2>
+							<p class="oamc-meta">7 Dec, 11:02 am · came from instagram · on a phone</p>
+							<p>About <b>Norway&#039;s North Cape in Summer Solstice</b></p>							<p class="oamc-quote">Saw your post. What is the deposit, and when is it due?</p>
+							<p class="oamc-kv"><span>(828) 555-0119</span>
+								<button type="button" class="oamc-btn" data-oamc-copy="(828) 555-0119">Copy</button></p>
+							<p class="oamc-acts">
+								<button type="button" class="oamc-btn oamc-pri" data-oamc-replied="3" aria-pressed="true">Mark as waiting</button>
+								<button type="button" class="oamc-btn oamc-close" data-oamc-close>Back to the list</button>
+							</p>
+						</section>
+									</div>
+			</div>
+			
+				</main>
+	</div>
+	</div><div data-prev="phones" hidden>	<div class="oamc" data-tab="phones">
+		<header class="oamc-top">
+			<span class="oamc-mark" aria-hidden="true">OA</span>
+			<div><b>Marketing Center</b><span>Didja Go Yet Travel</span></div>
+		</header>
+
+		<nav class="oamc-tabs" aria-label="Marketing Center sections">
+							<a href="#page=oa-marketing-center&amp;tab=home">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Home</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=trips">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17l2-6h14l2 6zM8 11V6h8v5M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></svg><span>Trips</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=share">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=enquiries">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4zM4 13h5l1 2h4l1-2h5"/></svg><span>Enquiries</span>
+											<em aria-label="2 waiting">2</em>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=phones" aria-current="page">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg><span>On phones</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=analytics">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><span>Analytics</span>
+									</a>
+					</nav>
+
+		<main class="oamc-main">
+					<h1>On phones</h1>
+			<p class="oamc-sub">What travellers get when they open your site on a phone.</p>
+			<div class="oamc-grid">
+				<div class="oamc-card"><b>Bar at the bottom of the screen</b>
+											<span class="oamc-pill is-ok">Installed</span><span>Call, Ask and Reserve stay in reach on trip pages.</span>
+						<p><a class="oamc-btn" href="#">Change its settings</a></p>
+					</div>
+				<div class="oamc-card"><b>Short enquiry form</b><span>In the page builder, add the module called “OA Short Enquiry Form”. It asks for a name, one way to reach them, and a note.</span></div>
+				<div class="oamc-card"><b>Tagged share links</b><span class="oamc-pill is-ok">On</span><span>Links from Share say where they were posted, so each enquiry shows its source.</span></div>
+			</div>
+
+				</main>
+	</div>
+	</div><div data-prev="analytics" hidden>	<div class="oamc" data-tab="analytics">
+		<header class="oamc-top">
+			<span class="oamc-mark" aria-hidden="true">OA</span>
+			<div><b>Marketing Center</b><span>Didja Go Yet Travel</span></div>
+		</header>
+
+		<nav class="oamc-tabs" aria-label="Marketing Center sections">
+							<a href="#page=oa-marketing-center&amp;tab=home">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9H3z"/></svg><span>Home</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=trips">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17l2-6h14l2 6zM8 11V6h8v5M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></svg><span>Trips</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=share">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=enquiries">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4zM4 13h5l1 2h4l1-2h5"/></svg><span>Enquiries</span>
+											<em aria-label="2 waiting">2</em>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=phones">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2"/></svg><span>On phones</span>
+									</a>
+							<a href="#page=oa-marketing-center&amp;tab=analytics" aria-current="page">
+					<svg class="oamc-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg><span>Analytics</span>
+									</a>
+					</nav>
+
+		<main class="oamc-main">
+					<h1>Analytics</h1>
+			<p class="oamc-sub">Enquiries counted on this site in the last 30 days. Visits, dead taps and recordings are in Clarity.</p>
+			<div class="oamc-grid">
+				<div class="oamc-card"><b class="oamc-big">3</b><span>enquiries in 30 days</span></div>
+				<div class="oamc-card"><b class="oamc-big">2</b><span>of them from phones</span></div>
+				<div class="oamc-card"><b class="oamc-big">1</b><span>marked as replied</span></div>
+			</div>
+			<div class="oamc-card"><h2>Where they came from</h2>
+																	<div class="oamc-bar"><span>Facebook</span><i style="width:100%"></i><b>1</b></div>
+									<div class="oamc-bar"><span>Google</span><i style="width:100%"></i><b>1</b></div>
+									<div class="oamc-bar"><span>Instagram</span><i style="width:100%"></i><b>1</b></div>
+							</div>
+			<p><a class="oamc-btn" href="#" target="_blank" rel="noopener">Open Clarity<span class="screen-reader-text"> (opens in a new tab)</span></a></p>
+				</main>
+	</div>
+	</div>
+<script>window.OAMC={root:'',nonce:''};
+// Preview only: tabs switch in place, and "Mark as replied" changes the label without saving.
+document.addEventListener('click',function(e){var a=e.target.closest('a[href*="tab="]');if(a){e.preventDefault();var t=/tab=([a-z]+)/.exec(a.getAttribute('href'))[1];
+  [].forEach.call(document.querySelectorAll('[data-prev]'),function(d){d.hidden=d.getAttribute('data-prev')!==t});window.scrollTo(0,0);
+  var h=document.querySelector('[data-prev="'+t+'"] h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}return}
+  var x=e.target.closest('a[href="#"]');if(x)e.preventDefault()},true);
+window.fetch=function(){return Promise.resolve({ok:true,json:function(){return Promise.resolve({ok:true})}})};
+</script><script>(function () {
+  var C = window.OAMC || {};
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function phone() { return window.matchMedia('(max-width: 782px)').matches; }
+  function copy(text, btn) {
+    var old = btn.textContent;
+    function done(t) { btn.textContent = t; setTimeout(function () { btn.textContent = old; }, 1800); }
+    try { navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { done('Press and hold to copy'); }); }
+    catch (e) { done('Press and hold to copy'); }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-oamc-open],[data-oamc-close],[data-oamc-copy],[data-oamc-replied]');
+    if (!t) return;
+
+    if (t.hasAttribute('data-oamc-open')) {            // list → detail (side pane on a computer, sheet on a phone)
+      var id = t.getAttribute('data-oamc-open');
+      $$('.oamc-pane').forEach(function (p) { p.hidden = p.id !== id; });
+      $$('[data-oamc-open]').forEach(function (b) { if (b === t) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      $('.oamc-md').classList.add('is-open');
+      var pane = document.getElementById(id); if (pane) pane.focus();
+      return;
+    }
+    if (t.hasAttribute('data-oamc-close')) {
+      $('.oamc-md').classList.remove('is-open');
+      var cur = $('[data-oamc-open][aria-current=true]'); if (cur) cur.focus();
+      return;
+    }
+    if (t.hasAttribute('data-oamc-copy')) { copy(t.getAttribute('data-oamc-copy'), t); return; }
+
+    if (t.hasAttribute('data-oamc-replied')) {
+      var eid = t.getAttribute('data-oamc-replied'), now = t.getAttribute('aria-pressed') !== 'true';
+      t.disabled = true;
+      fetch(C.root + 'enquiry/' + eid, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': C.nonce }, body: JSON.stringify({ replied: now }) })
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function () {
+          t.disabled = false; t.setAttribute('aria-pressed', now ? 'true' : 'false'); t.textContent = now ? 'Mark as waiting' : 'Mark as replied';
+          var pill = $('[data-oamc-pill="' + eid + '"]');
+          if (pill) { pill.textContent = now ? 'Replied' : 'Waiting'; pill.className = 'oamc-pill ' + (now ? 'is-ok' : 'is-new'); }
+        })
+        .catch(function () { t.disabled = false; t.textContent = 'Could not save. Try again'; });
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && phone() && $('.oamc-md.is-open')) { var c = $('.oamc-pane:not([hidden]) [data-oamc-close]'); if (c) c.click(); }
+  });
+
+  // Share: build one tagged link per place, client side. Nothing is posted anywhere.
+  var form = document.getElementById('oamc-share');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var trip = (form.querySelector('input[name=trip]:checked') || {}).value, err = $('.oamc-err', form), out = document.getElementById('oamc-share-out');
+    var chs = $$('input[name=ch]:checked', form).map(function (c) { return c.value; });
+    if (!trip || !chs.length) { err.textContent = 'Pick a trip and tick at least one place to post it.'; err.hidden = false; return; }
+    err.hidden = true;
+    var words = document.getElementById('oamc-words').value.trim(), names = { facebook: 'Facebook', instagram: 'Instagram', text: 'Text message', email: 'Email' };
+    out.textContent = '';
+    chs.forEach(function (c) {
+      var u = trip + (trip.indexOf('?') < 0 ? '?' : '&') + 'utm_source=' + c + '&utm_medium=share', full = (words ? words + '\n\n' : '') + u;
+      var box = document.createElement('div'); box.className = 'oamc-out';
+      var b = document.createElement('b'); b.textContent = names[c];
+      var code = document.createElement('code'); code.textContent = full;
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'oamc-btn'; btn.textContent = 'Copy for ' + names[c];
+      btn.addEventListener('click', function () { copy(full, btn); });
+      box.appendChild(b); box.appendChild(code); box.appendChild(btn); out.appendChild(box);
+    });
+    var first = out.querySelector('button'); if (first) first.focus();
+  });
+})();
+</script></body></html>
